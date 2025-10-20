@@ -734,7 +734,7 @@
   ,
   "jedi_icon_caption": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/icon_caption/training_data_icon/training_data_icon_conversations-images_pure_color_background.abs.jsonl",
+    "file_name": "datasets/icon_caption/training_data_icon/training_data_icon_conversations-images_pure_color_background.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {
       "messages": "conversations",
@@ -743,7 +743,7 @@
   },
   "jedi_icon_grounding": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/icon_grounding/training_data_icon_grounded_merged/training_data_icon_conversations-images_grounded_merged.abs.jsonl",
+    "file_name": "datasets/icon_grounding/training_data_icon_grounded_merged/training_data_icon_conversations-images_grounded_merged.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {
       "messages": "conversations",
@@ -752,7 +752,7 @@
   },
   "jedi_layout200k": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/layout/layout200k/layout200k_training_data_qwen25.abs.jsonl",
+    "file_name": "datasets/layout/layout200k/layout200k_training_data_qwen25.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {
       "messages": "conversations",
@@ -761,7 +761,7 @@
   },
   "jedi_layout200k_grounding": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/layout/layout200k_grounding/layout200k_grounding_training_data_qwen25.abs.jsonl",
+    "file_name": "datasets/layout/layout200k_grounding/layout200k_grounding_training_data_qwen25.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {
       "messages": "conversations",
@@ -770,7 +770,7 @@
   },
   "jedi_os_layout_v1": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/layout/os_layout_v1/os_layout_v1_training_data_qwen25_split.abs.jsonl",
+    "file_name": "datasets/layout/os_layout_v1/os_layout_v1_training_data_qwen25_split.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {
       "messages": "conversations",
@@ -779,7 +779,7 @@
   },
   "jedi_component_v1_130k": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/component/generated/component_v1_130k/component_v1_130k.abs.jsonl",
+    "file_name": "datasets/component/generated/component_v1_130k/component_v1_130k.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {
       "messages": "conversations",
@@ -788,259 +788,259 @@
   },
   "jedi_component_library_snap_icon_data_description": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/component/generated/component_library_snap_icon_data_description/component_library_snap_icon_data_description_conversations.abs.jsonl",
+    "file_name": "datasets/component/generated/component_library_snap_icon_data_description/component_library_snap_icon_data_description_conversations.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_component_library_snap_icon_data_grounding": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/component/generated/component_library_snap_icon_data_grounding/component_library_snap_icon_data_grounding_conversations.abs.jsonl",
+    "file_name": "datasets/component/generated/component_library_snap_icon_data_grounding/component_library_snap_icon_data_grounding_conversations.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_component_final_1_5m": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/component/generated/component_final_1.5m_cleaned_split/component_final_1.5m_cleaned_split.abs.jsonl",
+    "file_name": "datasets/component/generated/component_final_1.5m_cleaned_split/component_final_1.5m_cleaned_split.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_component_rule_doc_data_new": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/component/rule-based/doc_data_new/doc_data_new.abs.jsonl",
+    "file_name": "datasets/component/rule-based/doc_data_new/doc_data_new.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_component_rule_doc_scroll_data_new": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/component/rule-based/doc_scroll_data_new/doc_scroll_data_new.abs.jsonl",
+    "file_name": "datasets/component/rule-based/doc_scroll_data_new/doc_scroll_data_new.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_component_rule_ethercalc_v1": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/component/rule-based/ethercalc_v1/ethercalc_v1.abs.jsonl",
+    "file_name": "datasets/component/rule-based/ethercalc_v1/ethercalc_v1.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_component_rule_slide_v1_17k": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/component/rule-based/slide_v1_17k/slide_v1_17k.abs.jsonl",
+    "file_name": "datasets/component/rule-based/slide_v1_17k/slide_v1_17k.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_icon_caption_training_data_icon": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/icon_caption/training_data_icon/training_data_icon_conversations-images_pure_color_background.abs.jsonl",
+    "file_name": "datasets/icon_caption/training_data_icon/training_data_icon_conversations-images_pure_color_background.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_icon_caption_mac_app_data": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/icon_caption/mac_app_data/mac_app_data_conversations-images_pure_color_background.abs.jsonl",
+    "file_name": "datasets/icon_caption/mac_app_data/mac_app_data_conversations-images_pure_color_background.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_icon_caption_ios_app_data": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/icon_caption/ios_app_data/ios_app_data_conversations-images_pure_color_background.abs.jsonl",
+    "file_name": "datasets/icon_caption/ios_app_data/ios_app_data_conversations-images_pure_color_background.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_icon_caption_icon_v0222_description": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/icon_caption/icon_v0222_description/icon_v0222_description_conversations.abs.jsonl",
+    "file_name": "datasets/icon_caption/icon_v0222_description/icon_v0222_description_conversations.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_icon_grounding_v0222": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/icon_grounding/icon_v0222_grounding/icon_v0222_grounding_conversations.abs.jsonl",
+    "file_name": "datasets/icon_grounding/icon_v0222_grounding/icon_v0222_grounding_conversations.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_icon_grounding_merged": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/icon_grounding/training_data_icon_grounded_merged/training_data_icon_conversations-images_grounded_merged.abs.jsonl",
+    "file_name": "datasets/icon_grounding/training_data_icon_grounded_merged/training_data_icon_conversations-images_grounded_merged.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_layout400k_claude": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/layout/layout400k_claude/layout400k_claude_training_data_qwen25_split.abs.jsonl",
+    "file_name": "datasets/layout/layout400k_claude/layout400k_claude_training_data_qwen25_split.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_layout400k_claude_grounding": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/layout/layout400k_claude_grounding/layout400k_claude_grounding_training_data_qwen25_split.abs.jsonl",
+    "file_name": "datasets/layout/layout400k_claude_grounding/layout400k_claude_grounding_training_data_qwen25_split.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_os_layout_v1_grounding": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/layout/os_layout_v1_grounding/os_layout_v1_grounding_training_data_qwen25_split.abs.jsonl",
+    "file_name": "datasets/layout/os_layout_v1_grounding/os_layout_v1_grounding_training_data_qwen25_split.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_seeclick_ui_tars_cleaned_fixed": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/seeclick_ui_tars_cleaned_fixed/seeclick_ui_tars_cleaned_fixed.abs.jsonl",
+    "file_name": "datasets/aguvis++/seeclick_ui_tars_cleaned_fixed/seeclick_ui_tars_cleaned_fixed.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_guienv": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/guienv/guienv.abs.jsonl",
+    "file_name": "datasets/aguvis++/guienv/guienv.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_webui350k": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/webui350k/webui350k.abs.jsonl",
+    "file_name": "datasets/aguvis++/webui350k/webui350k.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_omniact": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/omniact/omniact.abs.jsonl",
+    "file_name": "datasets/aguvis++/omniact/omniact.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_seeclick_mi_ui_tars_cleaned": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/seeclick_mi_ui_tars_cleaned/seeclick_mi_ui_tars_cleaned.abs.jsonl",
+    "file_name": "datasets/aguvis++/seeclick_mi_ui_tars_cleaned/seeclick_mi_ui_tars_cleaned.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_osatlas_ui_tars_cleaned": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/osatlas_ui_tars_cleaned/osatlas_ui_tars_cleaned.abs.jsonl",
+    "file_name": "datasets/aguvis++/osatlas_ui_tars_cleaned/osatlas_ui_tars_cleaned.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_widget_captioning": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/widget_captioning/widget_captioning.abs.jsonl",
+    "file_name": "datasets/aguvis++/widget_captioning/widget_captioning.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_ricosca": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/ricosca/ricosca.abs.jsonl",
+    "file_name": "datasets/aguvis++/ricosca/ricosca.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_ui_refexp": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/ui_refexp/ui_refexp.abs.jsonl",
+    "file_name": "datasets/aguvis++/ui_refexp/ui_refexp.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_docvqa_grounding": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/docvqa_grounding/docvqa_grounding.abs.jsonl",
+    "file_name": "datasets/aguvis++/docvqa_grounding/docvqa_grounding.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_ricoig16k": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/ricoig16k/ricoig16k.abs.jsonl",
+    "file_name": "datasets/aguvis++/ricoig16k/ricoig16k.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_mind2web_train_v1_0_1": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/mind2web_train_v1.0.1/mind2web_train_v1.0.1.abs.jsonl",
+    "file_name": "datasets/aguvis++/mind2web_train_v1.0.1/mind2web_train_v1.0.1.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_guiact_web_single_v2": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/guiact-web-single-v2/guiact-web-single-v2.abs.jsonl",
+    "file_name": "datasets/aguvis++/guiact-web-single-v2/guiact-web-single-v2.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_guiact_web_multi": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/guiact-web-multi/guiact-web-multi.abs.jsonl",
+    "file_name": "datasets/aguvis++/guiact-web-multi/guiact-web-multi.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_guide_si_10k_v2": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/guide_si_10k-v2/guide_si_10k-v2.abs.jsonl",
+    "file_name": "datasets/aguvis++/guide_si_10k-v2/guide_si_10k-v2.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_coat_v2": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/coat-v2/coat-v2.abs.jsonl",
+    "file_name": "datasets/aguvis++/coat-v2/coat-v2.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_aguvis_android_control_v2": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/aguvis++/android_control-v2/android_control-v2.abs.jsonl",
+    "file_name": "datasets/aguvis++/android_control-v2/android_control-v2.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_seeclick_ui_tars_cleaned_fixed": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_seeclick_ui_tars_cleaned_fixed/refusal_seeclick_ui_tars_cleaned_fixed.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_seeclick_ui_tars_cleaned_fixed/refusal_seeclick_ui_tars_cleaned_fixed.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_guienv": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_guienv/refusal_guienv.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_guienv/refusal_guienv.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_seeclick_mi_ui_tars_cleaned": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_seeclick_mi_ui_tars_cleaned/refusal_seeclick_mi_ui_tars_cleaned.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_seeclick_mi_ui_tars_cleaned/refusal_seeclick_mi_ui_tars_cleaned.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_osatlas_ui_tars_cleaned": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_osatlas_ui_tars_cleaned/refusal_osatlas_ui_tars_cleaned.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_osatlas_ui_tars_cleaned/refusal_osatlas_ui_tars_cleaned.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_ricosca": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_ricosca/refusal_ricosca.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_ricosca/refusal_ricosca.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_training_data_icon_grounded_merged": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_training_data_icon_grounded_merged/refusal_training_data_icon_conversations-images_grounded_merged.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_training_data_icon_grounded_merged/refusal_training_data_icon_conversations-images_grounded_merged.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_icon_v0222_grounding": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_icon_v0222_grounding/refusal_icon_v0222_grounding_conversations.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_icon_v0222_grounding/refusal_icon_v0222_grounding_conversations.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_component_v1_130k": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_component_v1_130k/refusal_component_v1_130k.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_component_v1_130k/refusal_component_v1_130k.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_component_library_snap_icon_data_grounding": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_component_library_snap_icon_data_grounding/refusal_component_library_snap_icon_data_grounding_conversations.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_component_library_snap_icon_data_grounding/refusal_component_library_snap_icon_data_grounding_conversations.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   },
   "jedi_refusal_component_final_1_5m": {
     "dataset_dir": "/zju_0038/pengxiang/hf_data/Jedi",
-    "file_name": "/zju_0038/pengxiang/hf_data/Jedi/datasets/refusal/refusal_component_final_1.5m/refusal_component_final_1.5m.abs.jsonl",
+    "file_name": "datasets/refusal/refusal_component_final_1.5m/refusal_component_final_1.5m.abs.jsonl",
     "formatting": "sharegpt",
     "columns": {"messages": "conversations", "images": "image"}
   }
