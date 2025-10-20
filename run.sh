@@ -1,0 +1,3 @@
+export CUDA_VISIBLE_DEVICES=6,7
+export ACCELERATE_SPLIT_BATCHES=true
+llamafactory-cli train examples/train_full/qwen2_5vl_full_sft_jedi_mix.yaml

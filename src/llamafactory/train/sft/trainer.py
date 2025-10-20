@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING, Any, Optional, Union
 
 import numpy as np
 import torch
+import torch.nn.functional as F
 from transformers import Seq2SeqTrainer
 from typing_extensions import override
 
@@ -114,7 +115,28 @@ class CustomSeq2SeqTrainer(Seq2SeqTrainer):
 
     @override
     def compute_loss(self, model, inputs, *args, **kwargs):
-        return super().compute_loss(model, inputs, *args, **kwargs)
+        """Minimal diffusion-style denoising loss.
+
+        If a mask token is available (either tokenizer.mask_token_id or token "<mask>" was added),
+        run diffusion loss by randomly masking response tokens (labels != IGNORE_INDEX) and
+        reconstructing them with CE over masked positions only. Otherwise fallback to SFT loss.
+        """
+        mask_token_id = self._get_mask_token_id()
+        if mask_token_id is None:
+            assert False
+            return super().compute_loss(model, inputs, *args, **kwargs)
+
+        labels = inputs.get("labels", None)
+        src_mask = (labels == IGNORE_INDEX) if labels is not None else None
+
+        final_loss, _ = self.diffusion_forward(
+            model=model,
+            x=inputs["input_ids"],
+            batch_inputs=inputs,
+            src_mask=src_mask,
+            mask_token_id=mask_token_id,
+        )
+        return final_loss
 
     @override
     def prediction_step(
@@ -134,14 +156,138 @@ class CustomSeq2SeqTrainer(Seq2SeqTrainer):
         else:
             labels = inputs.get("labels")
 
-        loss, generated_tokens, _ = super().prediction_step(
-            model, inputs, prediction_loss_only=prediction_loss_only, ignore_keys=ignore_keys, **gen_kwargs
-        )
-        if generated_tokens is not None and self.args.predict_with_generate:
-            generated_tokens[:, : inputs["input_ids"].size(-1)] = self.processing_class.pad_token_id
-            generated_tokens = generated_tokens.contiguous()
+        mask_token_id = self._get_mask_token_id()
+        if mask_token_id is None:
+            loss, generated_tokens, _ = super().prediction_step(
+                model, inputs, prediction_loss_only=prediction_loss_only, ignore_keys=ignore_keys, **gen_kwargs
+            )
+            if generated_tokens is not None and self.args.predict_with_generate:
+                generated_tokens[:, : inputs["input_ids"].size(-1)] = self.processing_class.pad_token_id
+                generated_tokens = generated_tokens.contiguous()
+            return loss, generated_tokens, labels
 
-        return loss, generated_tokens, labels
+        src_mask = (labels == IGNORE_INDEX) if labels is not None else None
+        loss, _ = self.diffusion_forward(
+            model=model,
+            x=inputs["input_ids"],
+            batch_inputs=inputs,
+            src_mask=src_mask,
+            mask_token_id=mask_token_id,
+        )
+        return loss, None, None
+
+    # ======== Minimal DLM helpers (no time/focal reweighting) ========
+    def _get_mask_token_id(self) -> Optional[int]:
+        """Return tokenizer.mask_token_id if available; otherwise None.
+
+        The mask token is added at tokenizer load time if missing.
+        """
+        tok = getattr(self, "processing_class", None)
+        if tok is None:
+            return None
+        mtid = getattr(tok, "mask_token_id", None)
+        if isinstance(mtid, int) and mtid >= 0:
+            return mtid
+        return None
+
+    def transition(self, x_0: torch.Tensor, sigma: torch.Tensor, maskable_mask: torch.Tensor, mask_token_id: int) -> torch.Tensor:
+        """Apply random masking at rate `sigma` on maskable positions."""
+        move_indices = (torch.rand_like(x_0, dtype=torch.float, device=x_0.device) < sigma) & maskable_mask
+        return torch.where(move_indices, torch.tensor(mask_token_id, device=x_0.device, dtype=x_0.dtype), x_0)
+
+    def diffusion_forward(
+        self,
+        model: "torch.nn.Module",
+        x: torch.Tensor,
+        batch_inputs: dict[str, Union["torch.Tensor", Any]],
+        src_mask: Optional[torch.Tensor] = None,
+        mask_token_id: int = -1,
+        sampling_eps: float = 1e-3,
+    ) -> tuple[torch.Tensor, torch.Tensor]:
+        """Compute diffusion denoising loss with minimal masking only.
+
+        - Sample t ~ U[e, 1-e]; sigma = t
+        - Mask response tokens (labels != IGNORE_INDEX) at probability sigma
+        - Forward with replaced input_ids; preserve all other multimodal/attention fields
+        - CE over masked positions only (no time/focal reweighting)
+        Returns (final_loss, unweighted_loss)
+        """
+        bsz = x.size(0)
+        device = x.device
+        if src_mask is None:
+            src_mask = torch.zeros_like(x, dtype=torch.bool, device=device)
+
+        # Sample noise level
+        t = (1 - sampling_eps) * torch.rand(bsz, device=device) + sampling_eps
+        sigma = t[:, None]  # (B, 1)
+
+        # Apply noise to input (only where labels are valid)
+        maskable_mask = ~src_mask
+        x_t = self.transition(x, sigma, maskable_mask=maskable_mask, mask_token_id=mask_token_id)
+
+        # Prepare model inputs: replace input_ids only; do not pass labels to model
+        model_inputs = {k: v for k, v in batch_inputs.items() if k != "labels"}
+        model_inputs["input_ids"] = x_t
+
+        # Override attention mask to be bidirectional (non-causal) if backend supports 4D/boolean mask.
+        attn2d = batch_inputs.get("attention_mask", None)
+        attn_impl = getattr(getattr(self, "model", None), "config", None)
+        attn_impl = getattr(attn_impl, "_attn_implementation", None)
+        if isinstance(attn2d, torch.Tensor) and attn2d.dim() == 2 and attn_impl != "flash_attention_2":
+            # Build 4D boolean mask with block-diagonal segments and without lower-tri constraint
+            model_inputs["attention_mask"] = self._make_bidirectional_4d_mask(attn2d)
+        elif attn_impl == "flash_attention_2":
+            # FA2 does not currently accept custom 4D additive masks; training remains causal in this mode.
+            # For true bidirectional DLM behavior, prefer sdpa/eager attention implementation.
+            logger.warning_rank0_once(
+                "flash_attention_2 backend detected: bidirectional DLM attention mask not applied. "
+                "Consider switching to sdpa/eager for proper DLM denoising."
+            )
+
+        outputs = model(**model_inputs)
+        logits = outputs.logits  # [B, T, V]
+
+        # Shift for teacher-forcing alignment
+        logits = logits[:, :-1]
+        x_target = x[:, 1:]
+        loss_mask = (x_t == mask_token_id)[:, 1:]
+
+        flat_logits = logits.reshape(-1, logits.size(-1))
+        flat_target = x_target.reshape(-1)
+        token_loss = F.cross_entropy(flat_logits, flat_target, reduction="none").float().view(bsz, -1)
+        token_loss = token_loss.masked_fill(~loss_mask, 0)
+
+        denom = loss_mask.sum().clamp(min=1)
+        final_loss = token_loss.sum() / denom
+        unweighted_loss = token_loss.sum() / denom  # identical here (no reweighting)
+        return final_loss, unweighted_loss
+
+    def _make_bidirectional_4d_mask(self, attention_mask_with_indices: torch.Tensor) -> torch.Tensor:
+        """Expand 2D attention mask-with-indices to 4D additive mask without causal triangular.
+
+        Semantics follow LLaMA-Factory's prepare_4d_attention_mask, but we drop the tril (causal) constraint
+        and return a float mask compatible with both eager and SDPA backends.
+
+        Input:  (bsz, seq_len) int tensor. 0 = pad, equal non-zero values = same packed segment.
+        Output: (bsz, 1, seq_len, seq_len) float mask, where allowed positions are 0, disallowed are -inf.
+        """
+        # Determine dtype for attention mask additions
+        try:
+            model_dtype = next(self.model.parameters()).dtype  # type: ignore[attr-defined]
+        except Exception:
+            model_dtype = torch.bfloat16
+
+        zero = torch.tensor(0.0, dtype=model_dtype, device=attention_mask_with_indices.device)
+        neg_inf = torch.tensor(torch.finfo(model_dtype).min, dtype=model_dtype, device=attention_mask_with_indices.device)
+
+        non_padding = (attention_mask_with_indices != 0).unsqueeze(1).unsqueeze(2)
+        indices = attention_mask_with_indices.unsqueeze(1).unsqueeze(2)
+        indices_t = attention_mask_with_indices.unsqueeze(1).unsqueeze(3)
+
+        # Allowed positions: same segment AND non-padding (no lower-triangular/causal restriction)
+        allowed = (indices == indices_t) & non_padding
+        mask4d = torch.where(allowed, zero, neg_inf)
+        return mask4d
 
     def save_predictions(
         self, dataset: "Dataset", predict_results: "PredictionOutput", skip_special_tokens: bool = True

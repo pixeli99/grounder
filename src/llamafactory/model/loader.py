@@ -94,6 +94,17 @@ def load_tokenizer(model_args: "ModelArguments") -> "TokenizerModule":
 
     patch_tokenizer(tokenizer, model_args)
 
+    # Ensure a dedicated mask token exists for diffusion-style masking.
+    # If the tokenizer lacks a mask token, add one and mark vocab resize.
+    try:
+        if getattr(tokenizer, "mask_token_id", None) is None:
+            num_added_special = tokenizer.add_special_tokens({"mask_token": "<mask>"})
+            if num_added_special > 0 and not model_args.resize_vocab:
+                model_args.resize_vocab = True
+                logger.warning_rank0("Added <mask> special token to tokenizer; enabling `resize_vocab` to resize embeddings.")
+    except Exception as e:
+        logger.warning_rank0(f"Failed to add <mask> special token: {e}")
+
     try:
         processor = AutoProcessor.from_pretrained(
             model_args.model_name_or_path,
